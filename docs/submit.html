@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>投稿续修 · 采石春秋</title>
-  <meta name="description" content="向《采石春秋》投稿：续写、补遗、勘误、校订，皆所欢迎。">
+  <meta name="description" content="向《采石春秋》投稿：直接在网页填写文字或上传文稿，续写、补遗、勘误、校订，皆所欢迎。">
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -36,20 +36,64 @@
     </div>
 
     <div class="submit-grid">
-      <section class="panel panel-primary">
-        <h2>如何投稿</h2>
-        <p>本刊以 GitHub 投稿帖收稿，不必谋面，稿到即览。</p>
-        <ol class="steps">
-          <li>点下方<strong>「撰写投稿帖」</strong>，将跳转至投稿页。</li>
-          <li>若尚未登录 GitHub，请先登录或<strong>免费注册一个账号</strong>。</li>
-          <li>按表格填写<strong>署名</strong>、<strong>投稿类别</strong>与说明；文稿（docx、pdf、图片等）直接<strong>拖入正文框</strong>即可上传。</li>
-          <li>提交后，编者会在投稿帖下答复；若获收录，即载入新订，并注明署名。</li>
-        </ol>
-        <a class="btn" href="https://github.com/Wooohaaa/hushanpress/issues/new?template=contribution.md&amp;title=%E6%8A%95%E7%A8%BF%EF%BC%9A" target="_blank" rel="noopener">撰写投稿帖 →</a>
-        <div class="panel-actions">
-          <a class="btn btn-ghost" href="https://github.com/Wooohaaa/hushanpress/issues?q=is%3Aissue" target="_blank" rel="noopener">查看已收投稿</a>
+      <section class="panel panel-primary" id="write">
+        <div id="formPanel">
+          <h2>直接投稿</h2>
+          <p>填写下方表单即可提交，无须注册账号。可只写文字，也可上传 txt、doc 等文稿。</p>
+          <form id="submitForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label class="field-label" for="fieldSignature">署名</label>
+                <input type="text" id="fieldSignature" name="signature" maxlength="60" placeholder="真名、笔名皆可，可留空">
+              </div>
+              <div class="field">
+                <label class="field-label" for="fieldCategory">类别</label>
+                <select id="fieldCategory" name="category">
+                  <option value="续写">续写 —— 接续编年</option>
+                  <option value="补遗">补遗 —— 补前稿未载</option>
+                  <option value="勘误">勘误 —— 正年月字句之讹</option>
+                  <option value="校订">校订 —— 体例标点之商榷</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="fieldMessage">投稿文字 / 说明</label>
+              <textarea id="fieldMessage" name="message" rows="9" maxlength="50000" placeholder="可直接在此输入正文、补遗、勘误说明……只上传附件时此处可留空。"></textarea>
+            </div>
+
+            <div class="field">
+              <span class="field-label">附件（可选）</span>
+              <label class="dropzone" id="dropzone" for="fieldFiles">
+                <input type="file" id="fieldFiles" name="files" multiple accept=".txt,.md,.doc,.docx,.pdf,.png,.jpg,.jpeg,.webp,.gif">
+                <span class="dropzone-title">点击选择文件，或把文稿拖到这里</span>
+                <span class="dropzone-hint">支持 txt、md、doc/docx、pdf、图片；单个不超过 5 MB，合计不超过 8 MB，最多 5 个</span>
+              </label>
+              <div class="file-info" id="fileInfo" hidden>
+                <span id="fileInfoText"></span>
+                <button type="button" class="btn-link" id="clearFiles">清除</button>
+              </div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label>网址 <input type="text" id="fieldWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" id="submitBtn">提交投稿</button>
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+            <p class="hint" id="formNotice" hidden>站内直投通道尚未开通；此刻提交会改为打开 GitHub 投稿页。</p>
+            <p class="hint form-alt">已有 GitHub 账号？也可<a href="https://github.com/Wooohaaa/hushanpress/issues/new?template=contribution.md&amp;title=%E6%8A%95%E7%A8%BF%EF%BC%9A" target="_blank" rel="noopener">用 GitHub 投稿帖投稿</a>。</p>
+          </form>
         </div>
-        <p class="hint" style="margin-top:14px;">投稿帖将公开展示于仓库 Issues，供同学阅看讨论。提交前请自行酌定所附内容是否宜于公开。</p>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <h2>投稿已收到</h2>
+          <p>编者已收到你的来稿，感谢续修。<span id="successLinkWrap" hidden>可<a id="successLink" href="#" target="_blank" rel="noopener">查看投稿帖</a>。</span></p>
+          <button type="button" class="btn btn-ghost" id="btnAnother">再投一篇</button>
+        </div>
       </section>
 
       <div>
@@ -67,12 +111,13 @@
         <section class="panel" style="margin-top:20px;">
           <h2>投稿须知</h2>
           <ul class="panel-list">
-            <li>文稿可用 <strong>docx、pdf、图片</strong> 等常见格式；直接打字亦可。</li>
+            <li>无须注册账号，填好即投；<strong>文字与附件至少填一项</strong>。</li>
+            <li>附件支持 <strong>txt、md、doc/docx、pdf、图片</strong>；单个不超过 5 MB，合计不超过 8 MB，最多 5 个。</li>
             <li>署名自便：真名、笔名、谥号、爵位皆可。</li>
-            <li>行文风格不限，文言白话俱可，编者酌为润色。</li>
-            <li>所投稿件，编者有权酌改；不愿改动者请于帖中注明。</li>
+            <li>行文风格不限，文言白话俱可，编者酌为润色；不愿改动者请于文中注明。</li>
+            <li>投稿连同附件送交编辑部；若获收录，即载入新订并注明署名。</li>
           </ul>
-          <p class="hint" style="margin-top:14px;">投稿之帖公开可览，故请勿附与书稿无关之隐私信息。</p>
+          <p class="hint" style="margin-top:14px;">请勿附与书稿无关之隐私信息。</p>
         </section>
       </div>
     </div>
@@ -80,8 +125,9 @@
     <section class="invite" style="margin-top:34px;">
       <p>愿后学诸君执笔续书，毋使斯业中绝，则采石之史，庶几绵延不绝，与校史共久矣。</p>
       <div class="invite-actions">
-        <a class="btn" href="https://github.com/Wooohaaa/hushanpress/issues/new?template=contribution.md&amp;title=%E6%8A%95%E7%A8%BF%EF%BC%9A" target="_blank" rel="noopener">执笔投稿</a>
+        <a class="btn" href="#write">执笔投稿</a>
         <a class="btn btn-ghost" href="reader.html">先览全书</a>
+        <a class="btn btn-ghost" href="https://github.com/Wooohaaa/hushanpress/issues?q=is%3Aissue" target="_blank" rel="noopener">浏览已收投稿</a>
       </div>
     </section>
   </div>
@@ -97,5 +143,8 @@
     </span>
   </div>
 </footer>
+
+<script src="js/config.js"></script>
+<script src="js/submit.js"></script>
 </body>
 </html>

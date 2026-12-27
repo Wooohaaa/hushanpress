@@ -1,0 +1,9 @@
+name = "hushanpress-submit"
+main = "src/index.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "Wooohaaa/hushanpress"
+SUBMISSIONS_TAG = "submissions"
+ALLOWED_ORIGINS = "https://wooohaaa.github.io"
