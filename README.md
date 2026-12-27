@@ -6,13 +6,17 @@
 
 夫著述之业，贵乎继起。自五九级创为此编，后来诸生或续其未竟，或补其阙遗，或正其舛误，皆所欢迎。愿后学诸君执笔续书，毋使斯业中绝，则采石之史，庶几绵延不绝，与校史共久矣。
 
-## 一键下载
+## 网站
 
-不必会用 GitHub，点下列之链接即可径得全本：
+不必会用 GitHub，访问本站即可在线阅读、下载书稿，并投稿续修：
 
-- 简体横排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-simplified.pdf)
-- 繁体竖排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-traditional.pdf)
-- 或访问下载页：https://wooohaaa.github.io/hushanpress/
+**https://wooohaaa.github.io/hushanpress/**
+
+- 在线阅读：简体横排、繁体竖排、旧稿三本俱可展卷，能翻页、缩放、循目录检阅。
+- 书稿下载：站内一键径得全本 PDF；亦可由 Releases 下载：
+  - 简体横排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-simplified.pdf)
+  - 繁体竖排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-traditional.pdf)
+- 投稿续修：经 GitHub Issues 收稿，续写、补遗、勘误、校订皆所欢迎。
 
 ## 目次
 
@@ -25,3 +29,11 @@
 ## 发布
 
 每有新订，辑刊于 Releases，以最终版 PDF 付焉。简体横排、繁体竖排两本此录均附。
+
+## 网站维护
+
+网站源码在 `docs/`，由 GitHub Pages 自 `main` 分支的 `docs/` 目录发布（仓库 Settings → Pages）。
+
+- 站内书稿在 `docs/files/`：`jianti.pdf`（简体横排）、`fanti.pdf`（繁体竖排）、`old.pdf`（旧稿）。新订刊行时，须同步替换此三本，并核对 `docs/index.html`、`docs/js/reader.js` 中的页数、体积等标注。
+- 投稿经 Issues 收稿：「撰写投稿帖」按钮在 `docs/submit.html`，投稿表单模板在 `.github/ISSUE_TEMPLATE/contribution.md`。
+- 阅读器在 `docs/js/reader.js`，从多个 CDN 加载 PDF.js（BootCDN、jsDelivr、unpkg、cdnjs）；尽数失败时自动改用浏览器自带 PDF 查看器。

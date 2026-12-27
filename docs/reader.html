@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线阅读 · 采石春秋</title>
+  <meta name="description" content="在线阅览《采石春秋》简体横排本、繁体竖排本及旧稿。">
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="reader-body">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/seal.svg" alt="虎山书局印">
+      <span>
+        <span class="brand-name">采石春秋</span>
+        <span class="brand-sub">在线阅读</span>
+      </span>
+    </a>
+    <div class="book-switch" role="group" aria-label="选择版本">
+      <button type="button" data-book="jianti" aria-pressed="true">简体横排</button>
+      <button type="button" data-book="fanti" aria-pressed="false">繁体竖排</button>
+      <button type="button" data-book="old" aria-pressed="false">旧稿</button>
+      <a href="index.html">返回首页</a>
+    </div>
+  </div>
+</header>
+
+<div class="reader-bar" role="toolbar" aria-label="阅读工具栏">
+  <button type="button" id="btnPrev" disabled>‹ 上一页</button>
+  <span class="page-indicator">
+    第 <input id="pageInput" type="number" min="1" value="1" aria-label="页码"> / <span id="pageTotal">–</span> 页
+  </span>
+  <button type="button" id="btnNext" disabled>下一页 ›</button>
+  <span class="bar-sep" aria-hidden="true"></span>
+  <button type="button" id="btnZoomOut" aria-label="缩小">−</button>
+  <span class="zoom-label" id="zoomLabel">100%</span>
+  <button type="button" id="btnZoomIn" aria-label="放大">＋</button>
+  <button type="button" id="btnFit" aria-pressed="true">适宽</button>
+  <span class="bar-spacer"></span>
+  <button type="button" id="btnToc" aria-pressed="false" aria-controls="sidebar">目录</button>
+  <button type="button" id="btnFull">全屏</button>
+  <a id="btnDownload" class="btn-dl" href="files/jianti.pdf" download="采石春秋-简体横排.pdf">下载 PDF</a>
+</div>
+
+<main class="reader-main">
+  <aside class="reader-sidebar" id="sidebar" hidden aria-label="目录">
+    <h2 class="sidebar-title" id="sidebarTitle">目录</h2>
+    <div id="tocContent"></div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="reader-viewport" id="viewport">
+    <canvas id="pageCanvas" aria-label="书页"></canvas>
+    <div class="reader-status" id="readerStatus">
+      <div class="reader-spinner" id="readerSpinner"></div>
+      <span id="statusText">正在展卷……</span>
+    </div>
+  </div>
+  <div class="reader-progress" id="progressBar"></div>
+</main>
+
+<script src="js/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#9d2b25"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="4" fill="none" stroke="#f6f0e1" stroke-width="1.6" opacity=".85"/>
+  <g fill="#f6f0e1" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="43" y="19">采</text>
+    <text x="43" y="45">石</text>
+    <text x="21" y="19">春</text>
+    <text x="21" y="45">秋</text>
+  </g>
+</svg>

@@ -1,50 +1,153 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>采石春秋 · 一键下载</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: #f5f1e8; color: #2b2a26;
-    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
-    padding: 24px;
-  }
-  .card {
-    width: 100%; max-width: 560px; background: #fffdf7; border: 1px solid #d8cfbb;
-    border-radius: 10px; padding: 36px 32px 28px; text-align: center;
-    box-shadow: 0 6px 24px rgba(60, 45, 20, 0.08);
-  }
-  h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: 6px; }
-  .sub { margin: 0 0 26px; color: #6b6353; font-size: 15px; line-height: 1.8; }
-  .btn {
-    display: block; margin: 14px 0; padding: 15px 18px; border-radius: 8px;
-    background: #4a5d3a; color: #fff; text-decoration: none; font-size: 18px; letter-spacing: 2px;
-  }
-  .btn:hover { background: #3c4d2f; }
-  .btn small { display: block; font-size: 12px; opacity: .85; margin-top: 4px; letter-spacing: 0; }
-  .btn.alt { background: #8a6d3b; }
-  .btn.alt:hover { background: #755c31; }
-  .foot { margin-top: 22px; font-size: 13px; color: #857c6a; line-height: 1.7; }
-  .foot a { color: #5a6d47; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>采石春秋 · 采石校区编年史</title>
+  <meta name="description" content="《采石春秋》，采石校区编年史。简体横排、繁体竖排两本俱在，可在线阅览、一键下载，并欢迎续修投稿。">
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <main class="card">
-    <h1>采石春秋</h1>
-    <p class="sub">采石校区编年史 · 五九级诸生撰<br>点按下按钮，即可一键下载全本</p>
-    <a class="btn" href="https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-simplified.pdf">
-      下载简体横排本
-      <small>PDF · 十五页</small>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/seal.svg" alt="虎山书局印">
+      <span>
+        <span class="brand-name">采石春秋</span>
+        <span class="brand-sub">虎山书局刊行</span>
+      </span>
     </a>
-    <a class="btn alt" href="https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-traditional.pdf">
-      下载繁体竖排本
-      <small>PDF · 仿木雕版 · 十九页</small>
-    </a>
-    <p class="foot">虎山书局（hushanpress）刊行 · <a href="https://github.com/Wooohaaa/hushanpress">项目主页</a></p>
-  </main>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="reader.html">在线阅读</a>
+      <a href="index.html#books">下载书稿</a>
+      <a href="submit.html">投稿续修</a>
+      <a href="https://github.com/Wooohaaa/hushanpress" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-title">
+        <h1>采石春秋</h1>
+        <img class="hero-seal" src="assets/seal.svg" alt="虎山书局印">
+      </div>
+      <div class="hero-text">
+        <h2>采石校区之编年史</h2>
+        <p>采石之地，师生聚处，弦诵相闻，晨钟暮鼓之下，其事有足记焉。五九级诸生采而录之，依《春秋》遗法：系日月以次其事，纪人则以谥号爵位，纪时则以七曜，务求雅驯，盖仿古史之体而为之者也。</p>
+        <p>是书之为用，非欲垂戒后世、藏之名山也，特以备采石同学校暇览阅，相与笑乐而已。然岁月迁流，人事代谢，今日所记，他日或成陈迹；后之览者，亦将有感于斯文。</p>
+        <p>夫著述之业，贵乎继起。自五九级创为此编，后来诸生或续其未竟，或补其阙遗，或正其舛误，皆所欢迎。愿后学诸君执笔续书，毋使斯业中绝，则采石之史，庶几绵延不绝，与校史共久矣。</p>
+        <div class="hero-actions">
+          <a class="btn" href="files/jianti.pdf" download="采石春秋-简体横排.pdf">下载简体横排本</a>
+          <a class="btn btn-ghost" href="files/fanti.pdf" download="采石春秋-繁体竖排.pdf">下载繁体竖排本</a>
+          <a class="btn btn-ghost" href="reader.html">在线阅读</a>
+        </div>
+        <div class="hero-meta">
+          <span>版本 <strong>简体横排 · 繁体竖排</strong></span>
+          <span>篇幅 <strong>十五页 / 十九页</strong></span>
+          <span>刊行 <strong>虎山书局</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="entries" aria-label="网站入口">
+      <a class="entry" href="reader.html">
+        <span class="entry-kicker">展卷</span>
+        <span class="entry-title">在线阅读</span>
+        <span class="entry-desc">即开即览，无须下载。简体横排、繁体竖排两本任择，可翻页、缩放、循目录检阅。</span>
+        <span class="entry-go">开卷阅览 →</span>
+      </a>
+      <a class="entry" href="#books">
+        <span class="entry-kicker">藏本</span>
+        <span class="entry-title">下载书稿</span>
+        <span class="entry-desc">PDF 原样下载，简体横排本、仿木雕版繁体竖排本俱备，另存早年旧稿以备参考。</span>
+        <span class="entry-go">择本下载 →</span>
+      </a>
+      <a class="entry" href="submit.html">
+        <span class="entry-kicker">续修</span>
+        <span class="entry-title">投稿续修</span>
+        <span class="entry-desc">续其未竟，补其阙遗，正其舛误。文稿径投编辑部，署名自便。</span>
+        <span class="entry-go">执笔投稿 →</span>
+      </a>
+    </section>
+
+    <section class="section" id="books">
+      <div class="section-head">
+        <h2 class="section-title">书稿藏本</h2>
+        <span class="section-note">简体横排 · 繁体竖排 · 旧稿</span>
+      </div>
+      <div class="books">
+        <article class="book">
+          <div>
+            <div class="book-title">采石春秋 · 简体横排本</div>
+            <div class="book-meta">
+              <span>简体横排</span>
+              <span>十五页</span>
+              <span>PDF · 约 5.4 MB</span>
+              <span>定本</span>
+            </div>
+          </div>
+          <div class="book-actions">
+            <a class="btn btn-ghost" href="reader.html?book=jianti">在线阅读</a>
+            <a class="btn" href="files/jianti.pdf" download="采石春秋-简体横排.pdf">下载 PDF</a>
+          </div>
+        </article>
+        <article class="book">
+          <div>
+            <div class="book-title">采石春秋 · 繁体竖排本</div>
+            <div class="book-meta">
+              <span>仿木雕版</span>
+              <span>繁体竖排</span>
+              <span>十九页</span>
+              <span>PDF · 约 2.5 MB</span>
+              <span>定本</span>
+            </div>
+          </div>
+          <div class="book-actions">
+            <a class="btn btn-ghost" href="reader.html?book=fanti">在线阅读</a>
+            <a class="btn" href="files/fanti.pdf" download="采石春秋-繁体竖排.pdf">下载 PDF</a>
+          </div>
+        </article>
+        <article class="book">
+          <div>
+            <div class="book-title">采石春秋 · 繁体竖排旧稿</div>
+            <div class="book-meta">
+              <span>繁体竖排</span>
+              <span>十九页</span>
+              <span>PDF · 约 1.6 MB</span>
+              <span>十六页以下未备，全本见繁体竖排本</span>
+            </div>
+          </div>
+          <div class="book-actions">
+            <a class="btn btn-ghost" href="reader.html?book=old">在线阅读</a>
+            <a class="btn" href="files/old.pdf" download="采石春秋-旧稿.pdf">下载 PDF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="invite" aria-label="续修邀约">
+      <p>夫著述之业，贵乎继起。自五九级创为此编，后来诸生或续其未竟，或补其阙遗，或正其舛误，皆所欢迎。愿后学诸君执笔续书，毋使斯业中绝，则采石之史，庶几绵延不绝，与校史共久矣。</p>
+      <div class="invite-actions">
+        <a class="btn" href="submit.html">前往投稿</a>
+        <a class="btn btn-ghost" href="https://github.com/Wooohaaa/hushanpress/issues?q=is%3Aissue" target="_blank" rel="noopener">浏览已收投稿</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>采石春秋 · 虎山书局刊行</span>
+    <span>
+      <a href="submit.html">投稿续修</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Wooohaaa/hushanpress" target="_blank" rel="noopener">GitHub 仓库</a>
+    </span>
+  </div>
+</footer>
 </body>
 </html>
