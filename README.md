@@ -6,7 +6,13 @@
 
 夫著述之业，贵乎继起。自五九级创为此编，后来诸生或续其未竟，或补其阙遗，或正其舛误，皆所欢迎。愿后学诸君执笔续书，毋使斯业中绝，则采石之史，庶几绵延不绝，与校史共久矣。
 
-其文以文言，略效唐宋诸大家风致；不敢云工，聊以自适云尔。
+## 一键下载
+
+不必会用 GitHub，点下列之链接即可径得全本：
+
+- 简体横排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-simplified.pdf)
+- 繁体竖排本：[点击下载](https://github.com/Wooohaaa/hushanpress/releases/latest/download/caishi-chunqiu-traditional.pdf)
+- 或访问下载页：https://wooohaaa.github.io/hushanpress/
 
 ## 目次
 
